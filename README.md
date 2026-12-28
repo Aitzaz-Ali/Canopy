@@ -1,4 +1,4 @@
-# Topline
+# Canopy
 
 A custom status bar, notification shade and quick settings panel for Android 12 and newer. It replaces the system ones without root, using [Shizuku](https://shizuku.rikka.app/).
 
@@ -28,8 +28,8 @@ A custom status bar, notification shade and quick settings panel for Android 12 
 ## Install
 
 1. Install [Shizuku](https://shizuku.rikka.app/) and start it.
-2. Download [`topline.apk`](topline.apk) to your phone and open it.
-3. Open Topline and follow the setup.
+2. Download [`canopy.apk`](canopy.apk) to your phone and open it.
+3. Open Canopy and follow the setup.
 
 Shizuku has to be started again after every restart. Until then you see the phone's own status bar.
 
@@ -59,4 +59,4 @@ You need JDK 17 or newer and Android SDK 36. Open the folder in Android Studio a
 
 On Windows use `.\gradlew.bat`. If it complains about long paths, add `-PbuildRoot=C:/tb` (any short folder). The APK ends up in `app/build/outputs/apk/debug/`, or under the `buildRoot` folder if you set one.
 
-A build signed with a different key can't update an installed copy, so uninstall Topline first.
+A build signed with a different key can't update an installed copy, so uninstall Canopy first.

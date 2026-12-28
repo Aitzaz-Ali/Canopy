@@ -10,7 +10,7 @@ import android.net.Uri
 import android.provider.Settings
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** What Topline needs from the phone, and whether it has it. */
+/** What Canopy needs from the phone, and whether it has it. */
 object Access {
     class Need(val name: String, val why: String, val icon: Int, val ok: (Context) -> Boolean)
 
@@ -39,12 +39,12 @@ object Access {
 
     fun shizukuStep(c: Context): Step? = when {
         Shell.connected -> null
-        shizuku(c) == null && !Shell.running -> Step("Install Shizuku", "Topline uses the free Shizuku app to replace the status bar without rooting your phone.", "Get Shizuku") { a ->
+        shizuku(c) == null && !Shell.running -> Step("Install Shizuku", "Canopy uses the free Shizuku app to replace the status bar without rooting your phone.", "Get Shizuku") { a ->
             try { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=moe.shizuku.privileged.api"))) }
             catch (_: ActivityNotFoundException) { runCatching { a.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/download/"))) } }
         }
         !Shell.running -> Step("Start Shizuku", "Shizuku isn't running. Open it, tap Start, then come back here. This is needed again after each restart.", "Open Shizuku") { a -> shizuku(a)?.let { a.startActivity(it) } }
-        !Shell.permitted -> Step("Allow Shizuku access", "Shizuku is running. Topline needs your permission to use it.", "Allow access") { Shell.requestPermission() }
+        !Shell.permitted -> Step("Allow Shizuku access", "Shizuku is running. Canopy needs your permission to use it.", "Allow access") { Shell.requestPermission() }
         else -> Step("Connecting", "Shizuku is allowed. This takes a moment.", null)
     }
 

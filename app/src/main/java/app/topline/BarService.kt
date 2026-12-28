@@ -95,7 +95,7 @@ class BarService : AccessibilityService(), ShadeView.Host {
         getSystemService(ConnectivityManager::class.java).registerNetworkCallback(
             NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), wifiCb, main)
         runCatching { getSystemService(TelephonyManager::class.java).registerTelephonyCallback(mainExecutor, cellCb) }
-            .onFailure { Log.w("Topline", "no signal strength", it) }
+            .onFailure { Log.w("Canopy", "no signal strength", it) }
         ready = true; live = this
         update()
     }
@@ -158,12 +158,12 @@ class BarService : AccessibilityService(), ShadeView.Host {
             solid = prefs().getBoolean("solid", false); batteryStyle = Look(context).battery
             setOnTouchListener { _, e -> windowTouch(e); true }
         }
-        val p = params(barHeight(), FLAG_NOT_FOCUSABLE or FLAG_NOT_TOUCH_MODAL, "ToplineBar")
+        val p = params(barHeight(), FLAG_NOT_FOCUSABLE or FLAG_NOT_TOUCH_MODAL, "CanopyBar")
         try {
-            wm.addView(s, params(MATCH_PARENT, 0, "ToplineShade")); shade = s
+            wm.addView(s, params(MATCH_PARENT, 0, "CanopyShade")); shade = s
             wm.addView(b, p); bar = b; barParams = p
         } catch (e: Exception) {
-            Log.e("Topline", "overlay failed", e); removeWindows(); Shell.hideStock(false); return
+            Log.e("Canopy", "overlay failed", e); removeWindows(); Shell.hideStock(false); return
         }
         b.reserved = reservedCentre()
         b.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateTouchRegion() }
@@ -373,7 +373,7 @@ class BarService : AccessibilityService(), ShadeView.Host {
     private val presser = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
             val name = i.getStringExtra("name") ?: return
-            Log.d("Topline", "press $name: ${shade?.press(name)}")
+            Log.d("Canopy", "press $name: ${shade?.press(name)}")
         }
     }
 

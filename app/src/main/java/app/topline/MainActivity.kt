@@ -14,10 +14,10 @@ class MainActivity : BaseScreen() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         if (b == null && !Access.ready(this) && !prefs().getBoolean("setupDone", false)) startActivity(Intent(this, SetupActivity::class.java))
-        largePage("Topline", up = false) {
+        largePage("Canopy", up = false) {
             attention(this)
             group {
-                switch("Use Topline", 0, { if (Access.ready(context)) "Replaces the status bar and notification shade" else "Finish setup first" }, { true },
+                switch("Use Canopy", 0, { if (Access.ready(context)) "Replaces the status bar and notification shade" else "Finish setup first" }, { true },
                     { Access.ready(context) }, { prefs().getBoolean("enabled", false) }) { prefs().edit().putBoolean("enabled", it).apply() }
                 item("Open the shade", summary = { "See your changes" }, visible = { prefs().getBoolean("enabled", false) && BarService.live != null && Shell.connected }) { BarService.live?.openShade() }
             }
@@ -39,7 +39,7 @@ class MainActivity : BaseScreen() {
 
     private fun Group.page(name: String, id: String, icon: Int, summary: () -> String) = item(name, icon, summary, badge = true) { startActivity(PageActivity.intent(context, id)) }
 
-    /** Appears only while something stops Topline from running, with the button that fixes it. */
+    /** Appears only while something stops Canopy from running, with the button that fixes it. */
     private fun attention(col: Column) {
         val fg = themed(M.attr.colorOnErrorContainer)
         val title = styled(M.style.TextAppearance_Material3_TitleMedium, fg); val text = styled(M.style.TextAppearance_Material3_BodyMedium, fg)
@@ -56,8 +56,8 @@ class MainActivity : BaseScreen() {
         col.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(16) })
         onSync {
             val s = Access.shizukuStep(this) ?: when {
-                !Access.ready(this) -> Access.Step("Finish setup", "Topline still needs access to notifications and the status bar.", "Continue") { it.startActivity(Intent(it, SetupActivity::class.java)) }
-                prefs().getBoolean("hideFailed", false) -> Access.Step("Topline is off", "This phone refused to hide its own status bar, so Topline stayed off.", null)
+                !Access.ready(this) -> Access.Step("Finish setup", "Canopy still needs access to notifications and the status bar.", "Continue") { it.startActivity(Intent(it, SetupActivity::class.java)) }
+                prefs().getBoolean("hideFailed", false) -> Access.Step("Canopy is off", "This phone refused to hide its own status bar, so Canopy stayed off.", null)
                 else -> null
             }
             card.visibility = if (s == null) View.GONE else View.VISIBLE

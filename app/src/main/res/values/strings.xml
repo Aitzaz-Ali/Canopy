@@ -1,3 +1,3 @@
 <resources>
-    <string name="a11y_desc">Draws the Topline status bar and notification shade. It watches only for window changes, to match icon colours to the app behind the bar. It does not read screen text.</string>
+    <string name="a11y_desc">Draws the Canopy status bar and notification shade. It watches only for window changes, to match icon colours to the app behind the bar. It does not read screen text.</string>
 </resources>

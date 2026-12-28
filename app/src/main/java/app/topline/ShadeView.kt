@@ -364,7 +364,7 @@ class ShadeView(private val host: Host, c: Context) : FrameLayout(c) {
 
     private fun release(cancelled: Boolean) {
         val v = speed.get(); val fast = abs(v) > dp(350)
-        Log.d("Topline", "release $drag startP=$startP p=$progress v=$v cancelled=$cancelled")
+        Log.d("Canopy", "release $drag startP=$startP p=$progress v=$v cancelled=$cancelled")
         when (drag) {
             Drag.SHEET -> when {
                 // Android can cancel the touch while it reveals a hidden bar. Finish the pull anyway.
@@ -613,7 +613,7 @@ class ShadeView(private val host: Host, c: Context) : FrameLayout(c) {
             shown = l; clear.text = if (tabs.selected == null) "Clear all" else "Clear ${tabs.selected}"
             clear.visibility = if (l.any { it.sbn.isClearable }) VISIBLE else GONE
             empty.visibility = if (l.isEmpty()) VISIBLE else GONE
-            empty.text = if (NotifService.connected) "No notifications" else if (Access.ready(context)) "Connecting to notifications…" else "Notification access is off. Open Topline to turn it on."
+            empty.text = if (NotifService.connected) "No notifications" else if (Access.ready(context)) "Connecting to notifications…" else "Notification access is off. Open Canopy to turn it on."
         }
     }
 

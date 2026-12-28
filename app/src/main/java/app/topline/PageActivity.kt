@@ -122,7 +122,7 @@ class PageActivity : BaseScreen() {
         group {
             item("Notification history", summary = { "Shows what you dismissed, in Android settings" }) { runCatching { startActivity(Intent("android.settings.NOTIFICATION_HISTORY")) } }
         }
-        note("Hidden notifications stay on your phone. They just don't appear in Topline.")
+        note("Hidden notifications stay on your phone. They just don't appear in Canopy.")
     }
     private fun hidden() = prefs().getString("hiddenTopics", "")!!.split(',').filter { it.isNotEmpty() }.toSet()
     private fun hideDialog() {
@@ -181,12 +181,12 @@ class PageActivity : BaseScreen() {
     private fun about() = largePage("About", true) {
         group {
             item("Version", summary = { BuildConfig.VERSION_NAME })
-            item("Privacy", summary = { "Topline has no internet access, so your notifications can't leave your phone." })
-            item("After a restart", summary = { "Start Shizuku again to bring Topline back. Until then you see your phone's own status bar." })
+            item("Privacy", summary = { "Canopy has no internet access, so your notifications can't leave your phone." })
+            item("After a restart", summary = { "Start Shizuku again to bring Canopy back. Until then you see your phone's own status bar." })
         }
         group {
             item("Reset all settings", R.drawable.ic_rotate, { "Style, tiles, notifications and gestures" }) {
-                MaterialAlertDialogBuilder(context).setTitle("Reset all settings?").setMessage("Your style, tile layout, notification and gesture choices go back to the defaults. Topline stays on, and access is kept.")
+                MaterialAlertDialogBuilder(context).setTitle("Reset all settings?").setMessage("Your style, tile layout, notification and gesture choices go back to the defaults. Canopy stays on, and access is kept.")
                     .setPositiveButton("Reset") { _, _ ->
                         val p = prefs(); p.edit().apply { p.all.keys.filter { it !in setOf("enabled", "setupDone", "hideFailed") }.forEach { remove(it) } }.apply()
                         Toast.makeText(context, "Settings reset", Toast.LENGTH_SHORT).show()

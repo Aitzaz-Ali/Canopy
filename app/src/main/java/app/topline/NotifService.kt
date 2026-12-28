@@ -90,7 +90,7 @@ class NotifService : NotificationListenerService() {
         work.post { ranking = map ?: ranking; publishSoon() }
     }
 
-    private fun <T> safely(what: String, f: () -> T): T? = runCatching(f).onFailure { Log.w("Topline", "notifications, $what: $it") }.getOrNull()
+    private fun <T> safely(what: String, f: () -> T): T? = runCatching(f).onFailure { Log.w("Canopy", "notifications, $what: $it") }.getOrNull()
 
     private fun add(s: StatusBarNotification) {
         // One broken notification must not take the others down with it.
@@ -216,7 +216,7 @@ class NotifService : NotificationListenerService() {
             override fun run() {
                 val c = asker ?: return
                 if (connected || !Access.ready(c)) { wait = 1000L; return }
-                Log.i("Topline", "notifications: asking to be connected again")
+                Log.i("Canopy", "notifications: asking to be connected again")
                 runCatching { requestRebind(ComponentName(c, NotifService::class.java)) }
                 wait = (wait * 2).coerceAtMost(60_000); main.postDelayed(this, wait)
             }

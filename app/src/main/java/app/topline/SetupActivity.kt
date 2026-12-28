@@ -61,27 +61,27 @@ class SetupActivity : BaseScreen() {
         val scroll = findViewById<NestedScrollView>(R.id.scroll); scroll.scrollTo(0, 0)
         findViewById<LinearProgressIndicator>(R.id.progress).apply { max = last + 1; setProgressCompat(n + 1, animate); contentDescription = "Step ${n + 1} of ${last + 1}" }
         when (n) {
-            0 -> page("Welcome to Topline", "A new status bar and notification shade that look the way you want.") {
+            0 -> page("Welcome to Canopy", "A new status bar and notification shade that look the way you want.") {
                 picture(); points(R.drawable.ic_palette to "Six styles, with colors, shapes and tiles you can change", R.drawable.ic_swipe to "Follows your finger, like Android's own shade", R.drawable.ic_shield to "No internet access, so your notifications stay on your phone")
             }
-            1 -> page("Connect Shizuku", "Shizuku lets Topline replace the status bar without rooting your phone.", R.drawable.ic_phone) {
+            1 -> page("Connect Shizuku", "Shizuku lets Canopy replace the status bar without rooting your phone.", R.drawable.ic_phone) {
                 val c = Column(this)
                 c.group {
                     item("Installed", trailing = tick { Shell.running || packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api") != null }, summary = { "The free Shizuku app" })
                     item("Running", trailing = tick { Shell.running }, summary = { "Started from inside the Shizuku app" })
-                    item("Allowed", trailing = tick { Shell.connected }, summary = { "Topline may use it" })
+                    item("Allowed", trailing = tick { Shell.connected }, summary = { "Canopy may use it" })
                 }
                 c.note("After you restart your phone, start Shizuku again. Until then you see your phone's own status bar.")
                 add(c)
             }
-            2 -> page("Give access", "Topline turns these on for you through Shizuku. You can turn them off in Android settings at any time.", R.drawable.ic_shield) {
+            2 -> page("Give access", "Canopy turns these on for you through Shizuku. You can turn them off in Android settings at any time.", R.drawable.ic_shield) {
                 val c = Column(this); c.group { Access.needs.forEach { a -> item(a.name, a.icon, { a.why }, trailing = tick { a.ok(this@SetupActivity) }) } }; add(c)
             }
             3 -> page("Pick a style", "This is a starting point. You can change every part of it later.", R.drawable.ic_palette) {
                 val c = Column(this); c.group { val p = StylePicker(this@SetupActivity); custom(p, sync = p::sync) }; add(c)
             }
-            4 -> page("You're all set", if (prefs().getBoolean("enabled", false)) "Topline is on. Here is how to use it." else "Turn on Topline to replace your status bar.") {
-                picture(); points(R.drawable.ic_swipe to "Swipe down from the top to open the shade, and again for all tiles", R.drawable.ic_wifi to "Touch and hold Wi-Fi, Bluetooth, Sound or Flashlight for more controls", R.drawable.ic_settings to "Open the Topline app to change anything")
+            4 -> page("You're all set", if (prefs().getBoolean("enabled", false)) "Canopy is on. Here is how to use it." else "Turn on Canopy to replace your status bar.") {
+                picture(); points(R.drawable.ic_swipe to "Swipe down from the top to open the shade, and again for all tiles", R.drawable.ic_wifi to "Touch and hold Wi-Fi, Bluetooth, Sound or Flashlight for more controls", R.drawable.ic_settings to "Open the Canopy app to change anything")
             }
         }
         syncSoon(); synced()

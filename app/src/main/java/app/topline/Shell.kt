@@ -49,7 +49,7 @@ object Shell {
 
     private fun bind() {
         if (!permitted || connected) return
-        runCatching { Shizuku.bindUserService(args, conn) }.onFailure { Log.e("Topline", "bind failed", it) }
+        runCatching { Shizuku.bindUserService(args, conn) }.onFailure { Log.e("Canopy", "bind failed", it) }
     }
 
     private fun changed() = listeners.toList().forEach { it() }
@@ -58,7 +58,7 @@ object Shell {
     fun exec(vararg cmd: String, done: (String?) -> Unit = {}) {
         io.execute {
             val r = runCatching { service?.exec(arrayOf(*cmd)) }.getOrNull()
-            if (r?.startsWith("ERROR") == true) Log.w("Topline", "${cmd.joinToString(" ")} -> $r")
+            if (r?.startsWith("ERROR") == true) Log.w("Canopy", "${cmd.joinToString(" ")} -> $r")
             main.post { done(r) }
         }
     }
@@ -66,7 +66,7 @@ object Shell {
     /** Runs [f] on the helper off the main thread. A missing helper counts as a failure. */
     fun <T> call(what: String, f: (IShellService) -> T, done: (Result<T>) -> Unit = {}) = io.execute {
         val r = runCatching { f(service ?: throw IllegalStateException("helper not connected")) }
-        r.exceptionOrNull()?.let { Log.w("Topline", "$what: $it") }
+        r.exceptionOrNull()?.let { Log.w("Canopy", "$what: $it") }
         main.post { done(r) }
     }
 
@@ -75,7 +75,7 @@ object Shell {
             val s = service
             val err = if (s == null) "helper not connected" else
                 runCatching { s.setStockHidden(hidden) }.getOrElse { it.toString() }
-            if (err != null) Log.w("Topline", "hideStock($hidden): $err")
+            if (err != null) Log.w("Canopy", "hideStock($hidden): $err")
             main.post { done(err == null) }
         }
     }
@@ -83,7 +83,7 @@ object Shell {
     fun watchBar(cb: IBarTouch?, w: Int = 0, h: Int = 0, rotation: Int = 0, bar: Int = 0, done: (Boolean) -> Unit) = io.execute {
         val s = service
         val err = if (s == null) "helper not connected" else runCatching { s.watchBar(cb, w, h, rotation, bar) }.getOrElse { it.toString() }
-        if (err != null) Log.w("Topline", "watchBar: $err")
+        if (err != null) Log.w("Canopy", "watchBar: $err")
         main.post { done(err == null) }
     }
 

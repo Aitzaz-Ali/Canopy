@@ -1,6 +1,6 @@
 <resources>
     <!-- Follows the wallpaper colours and the light or dark setting of the phone. -->
-    <style name="Theme.Topline" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+    <style name="Theme.Canopy" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
         <item name="android:windowBackground">?attr/colorSurfaceContainer</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
