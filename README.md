@@ -28,7 +28,7 @@ A custom status bar, notification shade and quick settings panel for Android 12 
 ## Install
 
 1. Install [Shizuku](https://shizuku.rikka.app/) and start it.
-2. Download [`canopy.apk`](canopy.apk) to your phone and open it.
+2. Download `canopy.apk` from the [latest release](https://github.com/Aitzaz-Ali/Canopy/releases/latest) to your phone and open it.
 3. Open Canopy and follow the setup.
 
 Shizuku has to be started again after every restart. Until then you see the phone's own status bar.
@@ -49,7 +49,7 @@ Most of these are turned on through Shizuku during setup:
 
 ## Status
 
-Tested on one phone: a Galaxy Note20 Ultra with Android 13 (One UI 5.1). Other phones may behave differently. The included APK is a debug build.
+Tested on one phone: a Galaxy Note20 Ultra with Android 13 (One UI 5.1). Other phones may behave differently. The released APK is a debug build.
 
 ## Build
 

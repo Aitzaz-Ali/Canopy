@@ -9,8 +9,8 @@ android {
         applicationId = "app.topline"
         minSdk = 31
         targetSdk = 35
-        versionCode = 7
-        versionName = "2.4.1"
+        versionCode = 8
+        versionName = "1.0"
     }
     buildFeatures { aidl = true; buildConfig = true }
     compileOptions {
