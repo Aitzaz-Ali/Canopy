@@ -13,6 +13,8 @@ android {
         versionName = "1.0"
     }
     buildFeatures { aidl = true; buildConfig = true }
+    // Compressed code makes the download about half the size.
+    packaging { dex { useLegacyPackaging = true } }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
