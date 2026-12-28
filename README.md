@@ -35,12 +35,14 @@ Shizuku has to be started again after every restart. Until then you see the phon
 
 ## Access it needs
 
-Topline turns these on through Shizuku during setup:
+Most of these are turned on through Shizuku during setup:
 
 | Access | Used for |
 | --- | --- |
 | Accessibility service | Drawing over the status bar, opening the power menu, and taking screenshots on the phone to blur the background and match icon colors |
 | Notification access | Showing and managing notifications |
+| Sensitive notifications | Showing the text of notifications Android would otherwise hide, on versions that do this |
+| Installed apps list | App names and icons, and choosing a category for each app |
 | Do Not Disturb | The Do Not Disturb tile |
 | Modify system settings | Brightness and rotation |
 | Phone state | Mobile signal and network type |
