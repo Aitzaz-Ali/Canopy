@@ -61,7 +61,7 @@ You need Android 12 or newer and the free [Shizuku](https://shizuku.rikka.app/) 
 <summary><b>Will it work on my phone?</b></summary>
 <br>
 
-Canopy is new. So far it has only been tested on a Galaxy Note20 Ultra with Android 13 (One UI 5.1), so other phones may behave differently. If yours refuses to hide its own status bar, Canopy stays off. Please [open an issue](https://github.com/Aitzaz-Ali/Canopy/issues) with your phone model and Android version, whether it works or not.
+Canopy needs Android 12 or newer. It is new, so some phones may behave differently. If yours refuses to hide its own status bar, Canopy stays off. Please [open an issue](https://github.com/Aitzaz-Ali/Canopy/issues) with your phone model and Android version, whether it works or not.
 </details>
 
 <details>
